@@ -307,9 +307,9 @@ export function syncGates(world, battle) {
 export function drawOverlays(world, battle, sets) {
   world.overlayGroup.clear();
   const styles = {
-    move: { color: 0x2a8ad9, opacity: 0.52 },
+    move: { color: 0x1a7ad9, opacity: 0.62 },
     ring: { color: 0xffc93a, opacity: 0.13 },
-    range: { color: 0xd94a3a, opacity: 0.52 },
+    range: { color: 0xd92a1a, opacity: 0.62 },
     ability: { color: 0xf5a623, opacity: 0.58 },
     hover: { color: 0xffffff, opacity: 0.4 },
     path: { color: 0xffffff, opacity: 0.75 },

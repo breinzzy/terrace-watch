@@ -1,7 +1,7 @@
-// Deterministic screenshot states (?shot=cover|flood|draft|debrief).
+// Deterministic screenshot states (?shot=cover|boss|draft|debrief).
 // Each is a real late-game moment built by the game's own code: a dawn-5
-// battle with move/range overlays and a damage preview, Sari's sluice
-// flood on dawn 3, the between-dawn draft, and the harvest debrief.
+// battle with move/range overlays and a damage preview, the dawn-7
+// Drowned Buffalo boss fight, the between-dawn draft, and the debrief.
 
 import { buildBattle, pushLog } from './state.js';
 import { draftChoices } from './campaign.js';
@@ -52,28 +52,39 @@ export function applyShot(campaign, shot) {
     ];
     return { battle, hover: { x: boar.x, y: boar.y }, mode: 'battle' };
   }
-  if (shot === 'flood') {
-    // Dawn 3: Sari about to open the sluice with beasts in the channels.
-    campaign.missionIndex = 2;
-    campaign.tools = ['reedSandals', 'wovenVests'];
-    const battle = buildBattle(campaign, 2);
-    battle.round = 3;
-    const sari = setActive(battle, 'Sari');
-    sari.x = 4; sari.y = 4;
+  if (shot === 'boss') {
+    // Dawn 7, round 5: the Drowned Buffalo in the channel, festival
+    // lanterns lit, Ratna previewing a High Shot at the boss while
+    // Sari stands ready to flood it downhill (floods heal it — the
+    // log and intents say so, so the choice is priced in the open).
+    campaign.missionIndex = 6;
+    campaign.tools = ['bronzeValve', 'reedSandals', 'bambooTips', 'wovenVests', 'stormLantern'];
+    const battle = buildBattle(campaign, 6);
+    battle.round = 5;
+    const ratna = setActive(battle, 'Ratna');
+    ratna.x = 2; ratna.y = 4; ratna.hp = 19;
+    const sari = wound(battle, 'Sari', 24); sari.x = 4; sari.y = 5;
+    const bimo = wound(battle, 'Bimo', 27); bimo.x = 4; bimo.y = 4;
+    const tini = wound(battle, 'Tini', 18); tini.x = 3; tini.y = 6;
+    const joko = wound(battle, 'Joko', 22); joko.x = 7; joko.y = 5;
+    const darma = wound(battle, 'Pak Darma', 29); darma.x = 6; darma.y = 6;
+    const buffalo = battle.units.find((u) => u.kindId === 'buffalo');
+    buffalo.x = 5; buffalo.y = 3; buffalo.hp = 38;
     const boar = battle.units.find((u) => u.kindId === 'boar');
-    boar.x = 2; boar.y = 3; boar.hp = 15;
+    boar.x = 3; boar.y = 2; boar.hp = 11;
     const boar2 = battle.units.filter((u) => u.kindId === 'boar')[1];
     if (boar2) { boar2.x = 8; boar2.y = 3; boar2.hp = 18; }
-    wound(battle, 'Bimo', 30); wound(battle, 'Joko', 19);
-    battle.tiles[5 * 11 + 5].trap = true;
-    battle.tiles[4 * 11 + 6].oil = 2;
+    const heron = battle.units.find((u) => u.kindId === 'heron');
+    if (heron) { heron.x = 6; heron.y = 1; heron.hp = 9; }
+    battle.gates[0].hp = 26; battle.gates[1].hp = 40;
     battle.log = [
-      'Joko sets a snare in the mud.',
-      'Silt Husk hits Joko for 6 (78%, rolled 41).',
-      'Rootback roots Bimo — he cannot move next turn.',
-      '— Round 3 of 7 —',
+      'The Drowned Buffalo stomps — the terrace shakes!',
+      'Sari holds the sluice: a flood would heal the Buffalo. Not yet.',
+      'Bimo braces his spear — first beast to move in reach gets struck.',
+      'Tini flares the Buffalo — lit, +15 to hit it.',
+      '— Round 5 of 10 · festival dawn —',
     ];
-    return { battle, hover: { x: 2, y: 3 }, ability: 'flood', mode: 'battle' };
+    return { battle, hover: { x: buffalo.x, y: buffalo.y }, mode: 'battle' };
   }
   if (shot === 'draft') {
     campaign.missionIndex = 3;

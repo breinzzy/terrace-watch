@@ -116,11 +116,36 @@ export function runBeastTurn(campaign, battle, beast) {
   beast.ap = 0;
 }
 
+// Telegraphed enemy intents: what each beast will try on its next
+// activation, shown before the player commits AP — gate rushes on
+// defend dawns, the buffalo stomp, boar charges, heron slip-aways,
+// rootback roots, husk cover shots, and the damage/hit forecast.
 export function previewBeastIntent(battle, beast) {
   const wardens = battle.units.filter((u) => u.side === 'warden' && u.alive);
+  const gates = battle.gates.filter((g) => g.hp > 0);
+  const wantsGates = battle.mission.objective === 'defend' &&
+    (beast.kindId === 'boar' || beast.kindId === 'rootback' || beast.kindId === 'buffalo');
+  if (beast.kindId === 'buffalo') {
+    const adjacent = wardens.filter((w) => manhattan(beast.x, beast.y, w.x, w.y) === 1);
+    if (adjacent.length >= 2) return 'STOMP next: 6 dmg to every adjacent warden';
+  }
+  if (wantsGates && gates.length) {
+    const gate = gates.sort((a, b) =>
+      manhattan(beast.x, beast.y, a.x, a.y) - manhattan(beast.x, beast.y, b.x, b.y))[0];
+    return `rushing the sluice gate · ${beast.weapon.dmg} dmg per smash`;
+  }
   const nearest = wardens.sort((a, b) =>
     manhattan(beast.x, beast.y, a.x, a.y) - manhattan(beast.x, beast.y, b.x, b.y))[0];
   if (!nearest) return '';
   const preview = previewAttack({ tools: [] }, battle, beast, nearest);
-  return `hunting ${nearest.name} · ${preview.dmg} dmg at ${preview.hit}% if it reaches`;
+  const verb = { boar: 'charging', heron: 'diving on', rootback: 'rooting',
+    husk: 'throwing silt at', buffalo: 'hunting' }[beast.kindId] || 'hunting';
+  return `${verb} ${nearest.name} · ${preview.dmg} dmg at ${preview.hit}% if it reaches`;
+}
+
+export function enemyIntents(battle, count = 3) {
+  return battle.order
+    .filter((u) => u.side === 'beast' && u.alive)
+    .slice(0, count)
+    .map((beast) => ({ name: beast.name, hp: beast.hp, intent: previewBeastIntent(battle, beast) }));
 }

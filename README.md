@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/breinzzy/terrace-watch/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 [![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/breinzzy/terrace-watch/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 
-**TERRACE WATCH — 7 dawns, 6 wardens, 18 abilities, 5 beast kinds, 12 sluice gates.**
+**TERRACE WATCH — flood beasts downhill: 7 maps, 6 wardens, 18 abilities, 5 beast kinds + boss, 6 terrains, 12 draft tools, enemy intents & hit forecasts shown.**
 
 Sari keeps the sluice gates her grandfather built above Kawah Rimba. The
 harvest festival is seven dawns away, and the beasts of the mist want the
@@ -27,6 +27,9 @@ Kite Archer and Pak Darma the Drum Elder — across terraced rice fields in 3D.
 - **A campaign, not a loop:** 7 dawns with rout, defend-the-gates and
   survive objectives, a pick-1-of-3 tool draft between dawns (sets of two
   switch bonuses on), grades per dawn, and a harvest debrief recorder.
+- **Enemy intents are telegraphed:** the next beasts to act announce gate
+  rushes, charges, roots and the buffalo stomp with damage/hit forecasts
+  before you commit AP.
 - **Initiative turn order** is shown as a ribbon and is the real order;
   2 AP per activation, move and range overlays that never hide the board.
 

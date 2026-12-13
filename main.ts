@@ -1,11 +1,12 @@
-// TERRACE WATCH — 7 dawns, 6 wardens, 18 abilities, 5 beast kinds,
-// 12 sluice gates. Hand-in program (Node 22, standard library only).
+// TERRACE WATCH — flood beasts downhill: 7 maps, 6 wardens,
+// 18 abilities, 5 beast kinds + boss, 6 terrains, 12 draft tools,
+// enemy intents & hit forecasts shown. Hand-in program (Node 22).
 // Copies game/ and screenshots/ to /output and writes dossier.json with
 // buildDossier from vendor/makefun-game.ts, copied from the kit unchanged.
 // Locally: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // Screenshots (shots.json): the dawn-5 terrace battle with move and range
-// overlays plus a damage preview, Sari opening a sluice on dawn 3, the
-// between-dawn tool draft, and the harvest debrief — real renders of the
+// overlays, damage preview and enemy intents, the dawn-7 Drowned Buffalo
+// boss fight, the between-dawn tool draft, and the harvest debrief —
 // game's own code in a browser.
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';

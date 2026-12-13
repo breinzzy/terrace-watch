@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TERRACE WATCH — 7 dawns, 6 wardens, 18 abilities, 5 beast kinds, 12 sluice gates</title>
+<title>TERRACE WATCH — flood beasts downhill: 7 maps, 6 wardens, 18 abilities, 5 beast kinds + boss, 6 terrains, 12 draft tools, enemy intents shown</title>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #2a4a6a;
@@ -27,12 +27,12 @@
     border-color: #ffd166; font-size: 16px; font-weight: bold; padding: 11px 22px; }
 
   #topbar { top: 8px; left: 8px; right: 8px; display: flex; align-items: center;
-    gap: 12px; padding: 7px 14px; }
-  #topbar .title { font-family: Georgia, serif; font-size: 24px; font-weight: bold;
-    letter-spacing: 2.4px; white-space: nowrap; }
-  #topbar .spec { font-size: 12px; color: #ffd166; letter-spacing: 0.4px; white-space: nowrap; }
-  .topStats { display: flex; align-items: center; gap: 16px; font-size: 13.5px; white-space: nowrap; }
-  .topStats .mission { font-family: Georgia, serif; font-size: 15px; color: #bfe8d8; }
+    gap: 9px; padding: 7px 12px; }
+  #topbar .title { font-family: Georgia, serif; font-size: 20px; font-weight: bold;
+    letter-spacing: 1.6px; white-space: nowrap; }
+  #topbar .spec { font-size: 10.5px; color: #ffd166; letter-spacing: 0.1px; white-space: nowrap; }
+  .topStats { display: flex; align-items: center; gap: 10px; font-size: 12.5px; white-space: nowrap; }
+  .topStats .mission { font-family: Georgia, serif; font-size: 13.5px; color: #bfe8d8; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
   .topStats .big { font-size: 19px; color: #ffd166; }
   .gold { color: #ffd166; }
   .gateHp { background: rgba(255,209,102,0.18); border: 1px solid rgba(255,209,102,0.5);
@@ -42,8 +42,8 @@
     font-size: 11px; margin-right: 2px; }
   .dawnDot.done { background: #4a9e5a; }
   .dawnDot.now { background: #e89b3a; color: #201408; font-weight: bold; }
-  .objective { margin-left: auto; font-size: 13px; font-weight: bold; color: #ffe9a8;
-    text-align: right; max-width: 330px; }
+  .objective { margin-left: auto; font-size: 12px; font-weight: bold; color: #ffe9a8;
+    text-align: right; max-width: 260px; white-space: nowrap; }
 
   #ribbon { position: fixed; z-index: 5; top: 74px; left: 50%; transform: translateX(-50%);
     display: flex; align-items: center; gap: 3px; background: rgba(10,34,32,0.82);
@@ -85,8 +85,8 @@
   .setBonus { font-size: 12px; color: #a8e8b8; margin-top: 3px; }
 
   #preview { top: 112px; right: 8px; width: 288px; max-height: calc(100vh - 178px); overflow: hidden; }
-  .previewHead { font-size: 14.5px; font-weight: bold; display: flex; justify-content: space-between; }
-  .hitPct { font-size: 19px; }
+  .previewHead { font-size: 13.5px; font-weight: bold; display: flex; justify-content: space-between; gap: 8px; }
+  .hitPct { font-size: 19px; white-space: nowrap; }
   .hitPct.ok { color: #63d66a; } .hitPct.warn { color: #ffc93a; } .hitPct.bad { color: #ff8a7a; }
   .previewDmg { font-size: 13.5px; margin: 3px 0; }
   .kill { color: #ff8a7a; font-weight: bold; }
@@ -101,6 +101,8 @@
   .sw.move { background: rgba(58,154,217,0.75); } .sw.range { background: rgba(217,74,58,0.75); }
   .sw.ability { background: rgba(255,201,58,0.8); } .sw.water { background: #5ab3d9; }
   .sw.bamboo { background: #4a7c3a; } .sw.gate { background: #9a6a3a; }
+  .intents { font-size: 12px; line-height: 1.35; color: #ffb59a; }
+  .intents div { padding: 2px 0; border-bottom: 1px dashed rgba(255,181,154,0.25); }
   .log { font-size: 12.5px; line-height: 1.42; }
   .log div { padding: 2.5px 0; border-bottom: 1px dashed rgba(253,246,227,0.13); }
   .log div:first-child { color: #ffe9a8; }

@@ -7,7 +7,7 @@ import { ABILITIES, MISSIONS, RULES_TEXT, TERRAIN, TOOLS } from './config.js';
 import { activeUnit, objectiveText, tileAt, unitAt, gateAt } from './state.js';
 import { previewAttack, canAttackFrom, manhattan } from './grid.js';
 import { activeSetBonuses, campaignGrade, debriefLines } from './campaign.js';
-import { previewBeastIntent } from './ai.js';
+import { previewBeastIntent, enemyIntents } from './ai.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -19,7 +19,7 @@ export function renderHud(campaign, battle, ui) {
   document.getElementById('topbar').innerHTML = `
     <div>
       <div class="title">TERRACE WATCH</div>
-      <div class="spec">7 dawns · 6 wardens · 18 abilities · 5 beast kinds · 12 sluice gates</div>
+      <div class="spec">flood beasts downhill · 7 maps · 6 wardens · 18 abilities · 5 beast kinds + boss · 6 terrains · 12 draft tools</div>
     </div>
     <div class="topStats">
       <span class="mission">${esc(battle.mission.name)}</span>
@@ -28,7 +28,7 @@ export function renderHud(campaign, battle, ui) {
         ${battle.gates.map((g) => `<span class="gateHp">${Math.max(0, g.hp)}</span>`).join(' ')}</span>
       <span class="dawns">${MISSIONS.map((_, i) =>
         `<span class="dawnDot ${i < campaign.missionIndex ? 'done' : i === campaign.missionIndex ? 'now' : ''}">${i + 1}</span>`).join('')}
-        <span class="dim">festival in ${7 - campaign.missionIndex} dawns</span></span>
+        ${campaign.missionIndex < 6 ? `<span class="dim">${7 - campaign.missionIndex} to festival</span>` : ''}</span>
     </div>
     <div class="objective">🎯 ${esc(objectiveText(battle))}</div>`;
 
@@ -140,7 +140,11 @@ function renderPreview(campaign, battle, ui, active) {
         <span><i class="sw bamboo"></i>bamboo cover</span><span><i class="sw gate"></i>sluice gate</span>
       </div>`;
   }
+  const intents = enemyIntents(battle, 3);
   el.innerHTML = `${previewHtml}
+    ${intents.length ? `<h3>⚠ ENEMY INTENTS — NEXT TO ACT</h3>
+    <div class="intents">${intents.map((i) =>
+      `<div><b>${esc(i.name)}</b> <span class="dim">${i.hp} HP</span> — ${esc(i.intent)}</div>`).join('')}</div>` : ''}
     <h3>COMBAT LOG</h3>
     <div class="log">${battle.log.map((line) => `<div>${esc(line)}</div>`).join('')}</div>`;
 }
@@ -150,7 +154,7 @@ export function renderIntro(campaign, battle) {
   el.className = 'overlay show';
   el.innerHTML = `<div class="modal intro">
     <div class="title big">TERRACE WATCH</div>
-    <div class="spec">7 dawns · 6 wardens · 18 abilities · 5 beast kinds · 12 sluice gates · 1 festival</div>
+    <div class="spec">flood beasts downhill · 7 maps · 6 wardens · 18 abilities · 5 beast kinds + boss · 6 terrains · 12 draft tools · enemy intents &amp; hit forecasts shown</div>
     <p>Sari keeps the sluice gates her grandfather built above Kawah Rimba.
     The harvest festival is <b>seven dawns</b> away, and the beasts of the mist
     want the water first. Command six named wardens across terraced rice fields:

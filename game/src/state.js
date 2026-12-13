@@ -150,7 +150,7 @@ export function objectiveText(battle) {
   const beastsLeft = battle.units.filter((u) => u.side === 'beast' && u.alive).length;
   const gatesUp = battle.gates.filter((g) => g.hp > 0).length;
   if (m.objective === 'rout') return `Defeat every beast — ${beastsLeft} left`;
-  if (m.objective === 'defend') return `Keep sluice gates standing — ${gatesUp}/${battle.gates.length} up, round ${battle.round}/${m.rounds}`;
-  if (m.objective === 'survive') return `Survive the rising river — round ${battle.round}/${m.rounds}, ${beastsLeft} beasts`;
-  return `Bring down the Drowned Buffalo — ${beastsLeft} beasts on the hill`;
+  if (m.objective === 'defend') return `Hold the sluice gates — ${gatesUp}/${battle.gates.length} up · round ${battle.round}/${m.rounds}`;
+  if (m.objective === 'survive') return `Survive the river — round ${battle.round}/${m.rounds}`;
+  return `Slay the Drowned Buffalo`;
 }

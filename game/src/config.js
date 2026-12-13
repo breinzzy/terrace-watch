@@ -1,6 +1,7 @@
 // TERRACE WATCH — campaign, warden, beast, ability and tool tables.
-// Every number the title promises lives here: 7 dawns, 6 wardens,
-// 18 abilities (3 per warden), 5 beast kinds, 12 sluice gates.
+// Every number the title promises lives here: 7 maps, 6 wardens,
+// 18 abilities (3 per warden), 5 beast kinds + boss, 6 terrains,
+// 12 draft tools, 12 sluice gates.
 
 export const GRID_W = 11;
 export const GRID_H = 8;
