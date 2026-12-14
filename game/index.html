@@ -9,7 +9,7 @@
   html, body { margin: 0; height: 100%; overflow: hidden; background: #2a4a6a;
     font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: #fdf6e3; }
   #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-  .panel { position: fixed; z-index: 5; background: rgba(10, 34, 32, 0.88);
+  .panel { position: fixed; z-index: 5; background: rgba(10, 34, 32, 0.80); backdrop-filter: blur(3px);
     border: 1px solid rgba(255, 209, 102, 0.55); border-radius: 12px;
     padding: 10px 13px; box-shadow: 0 8px 28px rgba(0,0,0,0.45); }
   .panel h2 { margin: 0 0 6px; font-family: Georgia, "Times New Roman", serif;
@@ -27,25 +27,25 @@
     border-color: #ffd166; font-size: 16px; font-weight: bold; padding: 11px 22px; }
 
   #topbar { top: 8px; left: 8px; right: 8px; display: flex; align-items: center;
-    gap: 9px; padding: 7px 12px; }
-  #topbar .title { font-family: Georgia, serif; font-size: 20px; font-weight: bold;
+    gap: 7px; padding: 6px 10px; }
+  #topbar .title { font-family: Georgia, serif; font-size: 18px; font-weight: bold;
     letter-spacing: 1.6px; white-space: nowrap; }
   #topbar .spec { font-size: 10.5px; color: #ffd166; letter-spacing: 0.1px; white-space: nowrap; }
-  .topStats { display: flex; align-items: center; gap: 10px; font-size: 12.5px; white-space: nowrap; }
-  .topStats .mission { font-family: Georgia, serif; font-size: 13.5px; color: #bfe8d8; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+  .topStats { display: flex; align-items: center; gap: 7px; font-size: 12px; white-space: nowrap; }
+  .topStats .mission { font-family: Georgia, serif; font-size: 13.5px; color: #bfe8d8; max-width: 104px; overflow: hidden; text-overflow: ellipsis; }
   .topStats .big { font-size: 19px; color: #ffd166; }
   .gold { color: #ffd166; }
   .gateHp { background: rgba(255,209,102,0.18); border: 1px solid rgba(255,209,102,0.5);
     border-radius: 6px; padding: 0 5px; font-size: 12px; }
-  .dawnDot { display: inline-block; width: 19px; height: 19px; line-height: 19px;
+  .dawnDot { display: inline-block; width: 17px; height: 17px; line-height: 17px;
     text-align: center; border-radius: 50%; background: rgba(255,255,255,0.12);
     font-size: 11px; margin-right: 2px; }
   .dawnDot.done { background: #4a9e5a; }
   .dawnDot.now { background: #e89b3a; color: #201408; font-weight: bold; }
   .objective { margin-left: auto; font-size: 12px; font-weight: bold; color: #ffe9a8;
-    text-align: right; max-width: 260px; white-space: nowrap; }
+    text-align: right; max-width: 190px; white-space: normal; line-height: 1.15; }
 
-  #ribbon { position: fixed; z-index: 5; top: 74px; left: 50%; transform: translateX(-50%);
+  #ribbon { position: fixed; z-index: 5; top: 66px; left: 50%; transform: translateX(-50%);
     display: flex; align-items: center; gap: 3px; background: rgba(10,34,32,0.82);
     border: 1px solid rgba(255,209,102,0.4); border-radius: 20px; padding: 4px 12px;
     white-space: nowrap; max-width: 96vw; overflow: hidden; }
@@ -58,7 +58,7 @@
   .turnChip.down { opacity: 0.35; text-decoration: line-through; }
   .ribbonArrow { color: #7a9aa6; font-size: 11px; }
 
-  #unitCard { top: 112px; left: 8px; width: 292px; max-height: calc(100vh - 178px); overflow: hidden; }
+  #unitCard { top: 102px; left: 8px; width: 254px; max-height: calc(100vh - 166px); overflow: hidden; }
   #unitCard .line { font-style: italic; font-size: 12px; color: #d8e8dc; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .statGrid { display: grid; gap: 1.5px; font-size: 12.5px; }
   .hpbar { display: inline-block; width: 86px; height: 9px; vertical-align: middle;
@@ -84,7 +84,7 @@
     border: 1px solid rgba(255,209,102,0.4); border-radius: 12px; padding: 2px 8px; margin: 0 3px 4px 0; }
   .setBonus { font-size: 12px; color: #a8e8b8; margin-top: 3px; }
 
-  #preview { top: 112px; right: 8px; width: 288px; max-height: calc(100vh - 178px); overflow: hidden; }
+  #preview { top: 102px; right: 8px; width: 254px; max-height: calc(100vh - 166px); overflow: hidden; }
   .previewHead { font-size: 13.5px; font-weight: bold; display: flex; justify-content: space-between; gap: 8px; }
   .hitPct { font-size: 19px; white-space: nowrap; }
   .hitPct.ok { color: #63d66a; } .hitPct.warn { color: #ffc93a; } .hitPct.bad { color: #ff8a7a; }

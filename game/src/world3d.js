@@ -46,7 +46,7 @@ export function createWorld(canvas) {
   scene.fog = new THREE.Fog(0xd8e4e0, 26, 46);
 
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 80);
-  camera.position.set(0, 10.2, 11.6);
+  camera.position.set(0, 9.6, 12.4);
   camera.lookAt(0, -0.2, -0.35);
 
   const sun = new THREE.DirectionalLight(0xffe3b3, 2.6);
@@ -95,10 +95,10 @@ export function createWorld(canvas) {
       const w = window.innerWidth, h = window.innerHeight;
       renderer.setSize(w, h, false);
       const view = 9.05;
-      camera.left = -view * (w / h) / 1.45;
-      camera.right = view * (w / h) / 1.45;
-      camera.top = view / 1.45;
-      camera.bottom = -view / 1.45;
+      camera.left = -view * (w / h) / 1.70;
+      camera.right = view * (w / h) / 1.70;
+      camera.top = view / 1.70;
+      camera.bottom = -view / 1.70;
       camera.updateProjectionMatrix();
     },
     render(dt) {
